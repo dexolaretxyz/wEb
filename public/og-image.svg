@@ -1,0 +1,24 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="630" fill="#060d07"/>
+  <!-- Subtle Grid -->
+  <path d="M0 0 H1200 V630 H0 V0 Z" fill="url(#grid)" />
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#22c55e" opacity="0.1" />
+    </pattern>
+  </defs>
+
+  <!-- Glowing Orb -->
+  <circle cx="600" cy="315" r="200" fill="#22c55e" opacity="0.15" filter="blur(80px)" />
+  
+  <!-- Icon Placeholder -->
+  <path d="M600 240 L620 280 L660 280 L630 310 L640 350 L600 330 L560 350 L570 310 L540 280 L580 280 Z" fill="#22c55e" />
+
+  <!-- Text -->
+  <text x="600" y="420" font-family="system-ui, -apple-system, sans-serif" font-size="72" font-weight="bold" fill="#ffffff" text-anchor="middle" letter-spacing="-2">
+    Dexolaret
+  </text>
+  <text x="600" y="470" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="normal" fill="#86efac" text-anchor="middle" letter-spacing="1">
+    POWERING AFRICA'S DIGITAL INFRASTRUCTURE
+  </text>
+</svg>

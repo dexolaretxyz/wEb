@@ -21,8 +21,34 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Dexolaret",
-  description: "Powering Africa's Digital Infrastructure Through Energy",
+  title: {
+    default: "Dexolaret | Powering Africa's Digital Infrastructure",
+    template: "%s | Dexolaret"
+  },
+  description: "Renewable-powered data centers converting electricity into scalable compute for cloud, AI, and blockchain in Africa.",
+  openGraph: {
+    title: "Dexolaret | Powering Africa's Digital Infrastructure",
+    description: "Renewable-powered data centers converting electricity into scalable compute for cloud, AI, and blockchain in Africa.",
+    url: "https://dexolaret.com",
+    siteName: "Dexolaret",
+    images: [
+      {
+        url: "/og-image.svg",
+        width: 1200,
+        height: 630,
+        alt: "Dexolaret Infrastructure",
+      },
+    ],
+    locale: "en_US",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    creator: "@dexolaret",
+    title: "Dexolaret | Powering Africa's Digital Infrastructure",
+    description: "Renewable-powered data centers converting electricity into scalable compute for cloud, AI, and blockchain in Africa.",
+    images: ["/og-image.svg"],
+  },
 };
 
 export default function RootLayout({
