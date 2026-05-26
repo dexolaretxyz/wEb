@@ -3,8 +3,9 @@
 import * as React from "react"
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
-import { Button } from "@/components/ui/button"
+import { buttonVariants } from "@/components/ui/button"
 import { AnimatedSection } from "@/components/shared/AnimatedSection"
+import { cn } from "@/lib/utils"
 
 export default function CTASection() {
   return (
@@ -18,12 +19,10 @@ export default function CTASection() {
             <p className="text-muted-foreground text-lg mb-8 max-w-xl mx-auto">
               Partner with Dexolaret to deploy high-performance, renewable-powered compute tailored for the African continent.
             </p>
-            <Button asChild size="lg" className="bg-brand-glow hover:bg-brand-glow/90 text-black font-semibold group">
-              <Link href="/contact">
+            <Link href="/contact" className={cn(buttonVariants({ size: "lg" }), "bg-brand-glow hover:bg-brand-glow/90 text-black font-semibold group")}>
                 Contact Our Team
                 <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
-              </Link>
-            </Button>
+            </Link>
           </div>
         </AnimatedSection>
       </div>

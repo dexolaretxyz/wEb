@@ -7,7 +7,8 @@ import { SectionHeader } from "@/components/shared/SectionHeader"
 import { GlowCard } from "@/components/shared/GlowCard"
 import { AnimatedSection } from "@/components/shared/AnimatedSection"
 import { CORE_SERVICES } from "@/lib/constants"
-import { Button } from "@/components/ui/button"
+import { buttonVariants } from "@/components/ui/button"
+import { cn } from "@/lib/utils"
 
 const iconMap: Record<string, React.ElementType> = {
   Building2,
@@ -50,12 +51,10 @@ export default function CoreServices() {
         </div>
 
         <AnimatedSection delay={0.4} className="mt-16 flex justify-center lg:justify-start">
-          <Button asChild variant="outline" className="group border-card-border hover:border-brand-glow hover:bg-brand-glow/5">
-            <Link href="/services">
+          <Link href="/services" className={cn(buttonVariants({ variant: "outline" }), "group border-card-border hover:border-brand-glow hover:bg-brand-glow/5")}>
               View All Services 
               <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
-            </Link>
-          </Button>
+          </Link>
         </AnimatedSection>
       </div>
     </section>

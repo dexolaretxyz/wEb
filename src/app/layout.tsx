@@ -21,6 +21,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://dexolaret.com"),
   title: {
     default: "Dexolaret | Powering Africa's Digital Infrastructure",
     template: "%s | Dexolaret"

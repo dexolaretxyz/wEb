@@ -27,7 +27,7 @@ export function AnimatedSection({
       viewport={{ once: true, margin: "-50px" }}
       transition={{ duration: 0.6, ease: "easeOut", delay }}
       className={cn("w-full", className)}
-      {...props}
+      {...(props as any)}
     >
       {children}
     </motion.div>

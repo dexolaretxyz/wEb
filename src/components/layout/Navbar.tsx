@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation"
 import { Zap, Moon, Sun, Menu, X } from "lucide-react"
 import { useTheme } from "next-themes"
 import { cn } from "@/lib/utils"
-import { Button } from "@/components/ui/button"
+import { Button, buttonVariants } from "@/components/ui/button"
 import { NAV_LINKS } from "@/lib/constants"
 
 export function Navbar() {
@@ -76,20 +76,18 @@ export function Navbar() {
             <Moon className="absolute h-[1.2rem] w-[1.2rem] rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
           </Button>
           
-          <Button asChild size="sm" className="hidden md:flex bg-brand-glow hover:bg-brand-glow/90 text-black">
-            <Link href="/contact">Get in Touch</Link>
-          </Button>
+          <Link href="/contact" className={cn(buttonVariants({ size: "sm" }), "hidden md:flex bg-brand-glow hover:bg-brand-glow/90 text-black")}>
+              Partner with Us
+          </Link>
 
           {/* Mobile Menu Toggle */}
-          <Button
-            variant="ghost"
-            size="icon"
-            className="md:hidden"
+          <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            className={cn(buttonVariants({ variant: "ghost", size: "icon" }), "md:hidden text-foreground")}
             aria-label="Toggle mobile menu"
           >
-            {isMobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </Button>
+            {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          </button>
         </div>
       </div>
 
@@ -111,9 +109,9 @@ export function Navbar() {
                 {link.label}
               </Link>
             ))}
-            <Button asChild className="mt-4 w-full bg-brand-glow hover:bg-brand-glow/90 text-black">
-              <Link href="/contact">Get in Touch</Link>
-            </Button>
+            <Link href="/contact" onClick={() => setIsMobileMenuOpen(false)} className={cn(buttonVariants(), "mt-4 w-full bg-brand-glow hover:bg-brand-glow/90 text-black")}>
+                Partner with Us
+            </Link>
           </nav>
         </div>
       )}

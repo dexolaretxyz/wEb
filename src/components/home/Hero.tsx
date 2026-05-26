@@ -4,7 +4,8 @@ import * as React from "react"
 import { motion } from "framer-motion"
 import Link from "next/link"
 import { ArrowRight, ChevronDown, ShieldCheck, Leaf, Globe2, Server, Cpu, Link as LinkIcon } from "lucide-react"
-import { Button } from "@/components/ui/button"
+import { buttonVariants } from "@/components/ui/button"
+import { cn } from "@/lib/utils"
 import { GridBackground } from "@/components/shared/GridBackground"
 
 const containerVariants = {
@@ -18,8 +19,8 @@ const containerVariants = {
 }
 
 const itemVariants = {
-  hidden: { opacity: 0, y: 30 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
+  hidden: { opacity: 0, y: 20 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: "easeOut" as const } }
 }
 
 export default function Hero() {
@@ -64,15 +65,12 @@ export default function Hero() {
           </motion.p>
 
           <motion.div variants={itemVariants} className="flex flex-col sm:flex-row items-center gap-4 mb-10 w-full sm:w-auto">
-            <Button asChild size="lg" className="w-full sm:w-auto bg-brand-glow hover:bg-brand-glow/90 text-black font-semibold">
-              <Link href="/contact">Get in Touch</Link>
-            </Button>
-            <Button asChild size="lg" variant="ghost" className="w-full sm:w-auto text-white hover:text-brand-glow group">
-              <Link href="/services">
-                Learn More 
-                <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
-              </Link>
-            </Button>
+            <Link href="/services" className={cn(buttonVariants({ size: "lg" }), "w-full sm:w-auto bg-brand-glow hover:bg-brand-glow/90 text-black font-semibold")}>
+                Explore Infrastructure
+            </Link>
+            <Link href="/about" className={cn(buttonVariants({ size: "lg", variant: "ghost" }), "w-full sm:w-auto text-white hover:text-brand-glow group")}>
+                Learn More <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
+            </Link>
           </motion.div>
 
           <motion.div 
