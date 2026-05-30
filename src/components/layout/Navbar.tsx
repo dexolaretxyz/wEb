@@ -1,118 +1,122 @@
 "use client"
 
-import * as React from "react"
+import { useState, useEffect } from "react"
 import Link from "next/link"
+import Image from "next/image"
 import { usePathname } from "next/navigation"
-import { Zap, Moon, Sun, Menu, X } from "lucide-react"
 import { useTheme } from "next-themes"
-import { cn } from "@/lib/utils"
-import { Button, buttonVariants } from "@/components/ui/button"
+import { Menu, X, Sun, Moon } from "lucide-react"
 import { NAV_LINKS } from "@/lib/constants"
 
-export function Navbar() {
+export default function Navbar() {
   const pathname = usePathname()
-  const { setTheme, theme } = useTheme()
-  const [isScrolled, setIsScrolled] = React.useState(false)
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = React.useState(false)
+  const { theme, setTheme } = useTheme()
+  const [menuOpen, setMenuOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+  const [mounted, setMounted] = useState(false)
 
-  React.useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 10)
-    }
+  useEffect(() => {
+    setMounted(true)
+    const handleScroll = () => setScrolled(window.scrollY > 20)
     window.addEventListener("scroll", handleScroll)
     return () => window.removeEventListener("scroll", handleScroll)
   }, [])
 
-  // Close mobile menu on route change
-  React.useEffect(() => {
-    setIsMobileMenuOpen(false)
-  }, [pathname])
-
   return (
     <header
-      className={cn(
-        "fixed top-0 w-full z-50 transition-all duration-300 border-b border-transparent",
-        isScrolled
-          ? "bg-background/80 backdrop-blur-md border-card-border shadow-sm"
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        scrolled
+          ? "bg-[#060d07]/95 backdrop-blur-md border-b border-[#1a3d1c] shadow-lg"
           : "bg-transparent"
-      )}
+      }`}
     >
-      <div className="container mx-auto px-4 md:px-8 h-20 flex items-center justify-between">
+      <nav className="max-w-7xl mx-auto px-4 md:px-8 h-16 flex items-center justify-between">
+
         {/* Logo */}
-        <Link href="/" className="flex items-center gap-2 group">
-          <Zap className="w-5 h-5 text-brand-glow group-hover:scale-110 transition-transform" />
-          <span className="font-grotesk font-bold text-xl tracking-tight">
-            Dexolaret
-          </span>
+        <Link href="/" className="flex items-center">
+          <Image
+            src="/logo.png"
+            alt="Dexolaret"
+            width={140}
+            height={40}
+            className="h-8 w-auto"
+            priority
+          />
         </Link>
 
-        {/* Desktop Nav */}
-        <nav className="hidden md:flex items-center gap-8">
+        {/* Desktop Nav Links */}
+        <div className="hidden md:flex items-center gap-8">
           {NAV_LINKS.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className={cn(
-                "text-sm font-medium transition-colors hover:text-brand-glow",
+              className={`text-sm font-medium transition-colors duration-200 ${
                 pathname === link.href
-                  ? "text-foreground border-b-2 border-brand-glow pb-1"
-                  : "text-muted-foreground"
-              )}
+                  ? "text-green-400 border-b-2 border-green-400 pb-0.5"
+                  : "text-gray-300 hover:text-green-400"
+              }`}
             >
               {link.label}
             </Link>
           ))}
-        </nav>
-
-        {/* Right Actions */}
-        <div className="flex items-center gap-4">
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={() => setTheme(theme === "light" ? "dark" : "light")}
-            aria-label="Toggle theme"
-          >
-            <Sun className="h-[1.2rem] w-[1.2rem] rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
-            <Moon className="absolute h-[1.2rem] w-[1.2rem] rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
-          </Button>
-          
-          <Link href="/contact" className={cn(buttonVariants({ size: "sm" }), "hidden md:flex bg-brand-glow hover:bg-brand-glow/90 text-black")}>
-              Partner with Us
-          </Link>
-
-          {/* Mobile Menu Toggle */}
-          <button
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className={cn(buttonVariants({ variant: "ghost", size: "icon" }), "md:hidden text-foreground")}
-            aria-label="Toggle mobile menu"
-          >
-            {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-          </button>
         </div>
-      </div>
 
-      {/* Mobile Nav Drawer */}
-      {isMobileMenuOpen && (
-        <div className="md:hidden border-t border-card-border bg-background/95 backdrop-blur-md">
-          <nav className="container mx-auto px-4 py-6 flex flex-col gap-4">
-            {NAV_LINKS.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={cn(
-                  "text-lg font-medium p-2 rounded-md transition-colors",
-                  pathname === link.href
-                    ? "text-brand-glow bg-brand-glow/10"
-                    : "text-foreground hover:text-brand-glow"
-                )}
-              >
-                {link.label}
-              </Link>
-            ))}
-            <Link href="/contact" onClick={() => setIsMobileMenuOpen(false)} className={cn(buttonVariants(), "mt-4 w-full bg-brand-glow hover:bg-brand-glow/90 text-black")}>
-                Partner with Us
+        {/* Right side: theme toggle + CTA */}
+        <div className="hidden md:flex items-center gap-4">
+          {/* Dark/Light Toggle */}
+          {mounted && (
+            <button
+              onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+              aria-label="Toggle theme"
+              className="p-2 rounded-md text-gray-300 hover:text-green-400 transition-colors"
+            >
+              {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
+            </button>
+          )}
+
+          {/* CTA Button */}
+          <Link
+            href="/contact"
+            className="px-4 py-2 text-sm font-semibold rounded-md bg-green-500 text-black hover:bg-green-400 transition-colors duration-200"
+          >
+            Get in Touch
+          </Link>
+        </div>
+
+        {/* Mobile hamburger */}
+        <button
+          className="md:hidden text-gray-300 hover:text-green-400"
+          onClick={() => setMenuOpen(!menuOpen)}
+          aria-label="Toggle menu"
+        >
+          {menuOpen ? <X size={24} /> : <Menu size={24} />}
+        </button>
+      </nav>
+
+      {/* Mobile Drawer */}
+      {menuOpen && (
+        <div className="md:hidden bg-[#060d07]/98 backdrop-blur-md border-t border-[#1a3d1c] px-4 py-6 flex flex-col gap-4">
+          {NAV_LINKS.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              onClick={() => setMenuOpen(false)}
+              className={`text-sm font-medium py-2 transition-colors ${
+                pathname === link.href
+                  ? "text-green-400"
+                  : "text-gray-300 hover:text-green-400"
+              }`}
+            >
+              {link.label}
             </Link>
-          </nav>
+          ))}
+          <Link
+            href="/contact"
+            onClick={() => setMenuOpen(false)}
+            className="mt-2 px-4 py-2 text-sm font-semibold rounded-md bg-green-500 text-black hover:bg-green-400 text-center transition-colors"
+          >
+            Get in Touch
+          </Link>
         </div>
       )}
     </header>
