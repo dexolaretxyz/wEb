@@ -6,7 +6,6 @@ import Link from "next/link"
 import { ArrowRight, ChevronDown, ShieldCheck, Leaf, Globe2, Server, Cpu, Link as LinkIcon } from "lucide-react"
 import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
-import { GridBackground } from "@/components/shared/GridBackground"
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -26,12 +25,20 @@ const itemVariants = {
 export default function Hero() {
   return (
     <section className="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden bg-brand-dark">
-      {/* Background Elements */}
-      <GridBackground />
-      <div 
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] pointer-events-none opacity-50"
-        style={{ background: "radial-gradient(ellipse at center, rgba(34,197,94,0.12) 0%, transparent 70%)" }}
-      />
+      {/* Background Video */}
+      <div className="absolute inset-0 z-0 overflow-hidden bg-brand-dark">
+        <video
+          autoPlay
+          muted
+          loop
+          playsInline
+          className="absolute inset-0 w-full h-full object-cover"
+        >
+          <source src="/hero-video.mp4" type="video/mp4" />
+        </video>
+        {/* Dark Overlay for Text Legibility */}
+        <div className="absolute inset-0 bg-[#060d07]/70" />
+      </div>
 
       <div className="container mx-auto px-4 md:px-8 relative z-10 flex flex-col lg:flex-row items-center gap-12 lg:gap-8 pt-12 lg:pt-0">
         
