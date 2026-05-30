@@ -3,6 +3,7 @@
 import { motion, useReducedMotion } from 'framer-motion'
 import Link from 'next/link'
 import { ArrowRight, ChevronDown, Shield, Leaf, Globe } from 'lucide-react'
+import ContainerHero from '@/components/home/ContainerHero'
 
 export default function Hero() {
   const shouldReduce = useReducedMotion()
@@ -52,7 +53,10 @@ export default function Hero() {
 
       {/* ── CONTENT ── */}
       <div className="relative z-10 max-w-7xl mx-auto px-4 md:px-8 w-full pt-24 pb-16">
-        <div className="max-w-3xl">
+        <div className="flex flex-col lg:flex-row items-center gap-12">
+
+          {/* Left column — text */}
+          <div className="flex-1 max-w-2xl">
 
           {/* Eyebrow badge */}
           <motion.div
@@ -136,6 +140,13 @@ export default function Hero() {
               Built for Africa
             </span>
           </motion.div>
+        </div>
+
+          {/* Right column — container illustration */}
+          <div className="flex-1 w-full max-w-lg">
+            <ContainerHero />
+          </div>
+
         </div>
       </div>
 
