@@ -1,46 +1,41 @@
-import * as React from "react"
 import Link from "next/link"
-import { Zap, Mail, MapPin } from "lucide-react"
+import Image from "next/image"
+import { Mail, MapPin } from "lucide-react"
 import { NAV_LINKS, SITE_CONFIG } from "@/lib/constants"
 import SocialIcons from "@/components/shared/SocialIcons"
 
-export function Footer() {
-  const currentYear = new Date().getFullYear()
-
+export default function Footer() {
   return (
-    <footer className="bg-[#060d07] border-t border-card-border relative overflow-hidden">
-      {/* Subtle top glow */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-[1px] bg-gradient-to-r from-transparent via-brand-glow/50 to-transparent" />
-      
-      <div className="container mx-auto px-4 md:px-8 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-8">
-          {/* Col 1: Brand */}
+    <footer className="bg-[#060d07] border-t border-[#1a3d1c]">
+      <div className="max-w-7xl mx-auto px-4 md:px-8 py-16">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
+
+          {/* Col 1 — Logo + tagline */}
           <div className="flex flex-col gap-4">
-            <Link href="/" className="flex items-center gap-2 group w-fit">
-              <Zap className="w-6 h-6 text-brand-glow" />
-              <span className="font-grotesk font-bold text-2xl tracking-tight text-white">
-                Dexolaret
-              </span>
-            </Link>
-            <p className="text-muted-foreground max-w-xs mt-2">
-              {SITE_CONFIG.tagline}
+            <Image
+              src="/logo.png"
+              alt="Dexolaret"
+              width={130}
+              height={36}
+              className="h-8 w-auto"
+            />
+            <p className="text-sm text-gray-400 max-w-xs leading-relaxed">
+              Renewable-powered data centers and compute platforms for Africa's digital economy.
             </p>
-            <p className="text-sm text-muted-foreground/60 mt-4">
-              &copy; {currentYear} Dexolaret. All rights reserved.
-            </p>
+            <SocialIcons className="mt-2" iconSize={18} />
           </div>
 
-          {/* Col 2: Quick Links */}
-          <div className="flex flex-col gap-4 md:pl-8">
-            <h3 className="font-grotesk font-semibold text-white tracking-wide uppercase text-sm mb-2">
+          {/* Col 2 — Quick links */}
+          <div>
+            <h4 className="text-sm font-semibold text-white uppercase tracking-wider mb-4">
               Quick Links
-            </h3>
+            </h4>
             <ul className="flex flex-col gap-3">
               {NAV_LINKS.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-muted-foreground hover:text-brand-glow transition-colors text-sm"
+                    className="text-sm text-gray-400 hover:text-green-400 transition-colors"
                   >
                     {link.label}
                   </Link>
@@ -49,34 +44,35 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Col 3: Contact */}
-          <div className="flex flex-col gap-4">
-            <h3 className="font-grotesk font-semibold text-white tracking-wide uppercase text-sm mb-2">
+          {/* Col 3 — Contact */}
+          <div>
+            <h4 className="text-sm font-semibold text-white uppercase tracking-wider mb-4">
               Contact
-            </h3>
-            <ul className="flex flex-col gap-4">
+            </h4>
+            <ul className="flex flex-col gap-3">
               <li>
                 <a
                   href={`mailto:${SITE_CONFIG.email}`}
-                  className="flex items-center gap-3 text-muted-foreground hover:text-brand-glow transition-colors text-sm group"
+                  className="flex items-center gap-2 text-sm text-gray-400 hover:text-green-400 transition-colors"
                 >
-                  <Mail className="w-4 h-4 text-brand-glow/70 group-hover:text-brand-glow" />
+                  <Mail size={16} />
                   {SITE_CONFIG.email}
                 </a>
               </li>
-              <li className="flex items-center gap-3 text-muted-foreground text-sm">
-                <MapPin className="w-4 h-4 text-brand-glow/70" />
+              <li className="flex items-center gap-2 text-sm text-gray-400">
+                <MapPin size={16} />
                 {SITE_CONFIG.location}
               </li>
             </ul>
-
-            <SocialIcons className="mt-4" />
           </div>
         </div>
 
-        {/* Bottom Bar */}
-        <div className="mt-16 pt-8 border-t border-card-border flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-sm font-mono text-brand-glow/80">
+        {/* Bottom bar */}
+        <div className="mt-12 pt-8 border-t border-[#1a3d1c] flex flex-col md:flex-row items-center justify-between gap-4">
+          <p className="text-xs text-gray-500">
+            © {new Date().getFullYear()} Dexolaret. All rights reserved.
+          </p>
+          <p className="text-xs text-green-700 font-medium">
             Built in Africa. For Africa.
           </p>
         </div>
