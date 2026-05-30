@@ -1,17 +1,40 @@
 export const SITE_CONFIG = {
-  name: "Dexolaret",
+  name: 'Dexolaret',
   tagline: "Powering Africa's Digital Infrastructure Through Energy",
-  email: "dexolaretxyz@gmail.com",
-  location: "Nigeria",
-  founder: "Samuel Aransiola",
+  email: 'dexolaretxyz@gmail.com',
+  location: 'Nigeria',
+  founder: 'Samuel Aransiola',
 }
 
 export const NAV_LINKS = [
-  { label: "Home", href: "/" },
-  { label: "About", href: "/about" },
-  { label: "Services", href: "/services" },
-  { label: "Shop", href: "/shop" },
-  { label: "Contact", href: "/contact" },
+  { label: 'Home', href: '/' },
+  { label: 'About', href: '/about' },
+  { label: 'Services', href: '/services' },
+  { label: 'Shop', href: '/shop' },
+  { label: 'Contact', href: '/contact' },
+]
+
+export const SOCIAL_LINKS = [
+  {
+    label: 'Twitter / X',
+    href: 'https://x.com/home',
+    icon: 'Twitter',
+  },
+  {
+    label: 'Instagram',
+    href: 'https://www.instagram.com/dexolaretxyz/',
+    icon: 'Instagram',
+  },
+  {
+    label: 'YouTube',
+    href: 'https://www.youtube.com/@Dexolaret',
+    icon: 'Youtube',
+  },
+  {
+    label: 'LinkedIn',
+    href: 'https://www.linkedin.com/company/dexolaret/',
+    icon: 'Linkedin',
+  },
 ]
 
 export const CORE_SERVICES = [
