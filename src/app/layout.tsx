@@ -1,82 +1,46 @@
-import type { Metadata } from "next";
-import { Inter, Space_Grotesk, JetBrains_Mono } from "next/font/google";
-import "./globals.css";
-import { ThemeProvider } from "@/components/theme-provider";
-import { Navbar } from "@/components/layout/Navbar";
-import { Footer } from "@/components/layout/Footer";
-
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-});
+import type { Metadata } from 'next'
+import { Space_Grotesk, Inter } from 'next/font/google'
+import { ThemeProvider } from 'next-themes'
+import Navbar from '@/components/layout/Navbar'
+import Footer from '@/components/layout/Footer'
+import './globals.css'
 
 const spaceGrotesk = Space_Grotesk({
-  variable: "--font-grotesk",
-  subsets: ["latin"],
-});
+  subsets: ['latin'],
+  variable: '--font-grotesk',
+  display: 'swap',
+})
 
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-mono",
-  subsets: ["latin"],
-});
+const inter = Inter({
+  subsets: ['latin'],
+  variable: '--font-inter',
+  display: 'swap',
+})
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://dexolaret.com"),
-  title: {
-    default: "Dexolaret | Powering Africa's Digital Infrastructure",
-    template: "%s | Dexolaret"
-  },
-  description: "Renewable-powered data centers converting electricity into scalable compute for cloud, AI, and blockchain in Africa.",
-  openGraph: {
-    title: "Dexolaret | Powering Africa's Digital Infrastructure",
-    description: "Renewable-powered data centers converting electricity into scalable compute for cloud, AI, and blockchain in Africa.",
-    url: "https://dexolaret.com",
-    siteName: "Dexolaret",
-    images: [
-      {
-        url: "/og-image.svg",
-        width: 1200,
-        height: 630,
-        alt: "Dexolaret Infrastructure",
-      },
-    ],
-    locale: "en_US",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    creator: "@dexolaret",
-    title: "Dexolaret | Powering Africa's Digital Infrastructure",
-    description: "Renewable-powered data centers converting electricity into scalable compute for cloud, AI, and blockchain in Africa.",
-    images: ["/og-image.svg"],
-  },
-};
+  title: { default: 'Dexolaret', template: '%s | Dexolaret' },
+  description:
+    "Dexolaret builds renewable-powered data centers that convert electricity into scalable compute for cloud, AI, and blockchain in Africa.",
+}
 
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: {
+  children: React.ReactNode
+}) {
   return (
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} antialiased`}
+      className={`${spaceGrotesk.variable} ${inter.variable}`}
     >
-      <body className="min-h-screen flex flex-col">
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="dark"
-          enableSystem
-          disableTransitionOnChange
-        >
+      <body className="font-inter antialiased bg-[#060d07] text-gray-100">
+        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
           <Navbar />
-          <main className="flex-1 flex flex-col pt-20">
-            {children}
-          </main>
+          <main>{children}</main>
           <Footer />
         </ThemeProvider>
       </body>
     </html>
-  );
+  )
 }
