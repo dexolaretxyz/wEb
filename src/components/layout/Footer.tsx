@@ -3,6 +3,7 @@ import Image from "next/image"
 import { Mail, MapPin } from "lucide-react"
 import { NAV_LINKS, SITE_CONFIG } from "@/lib/constants"
 import SocialIcons from "@/components/shared/SocialIcons"
+import Logo from "@/components/shared/Logo"
 
 export default function Footer() {
   return (
@@ -12,13 +13,7 @@ export default function Footer() {
 
           {/* Col 1 — Logo + tagline */}
           <div className="flex flex-col gap-4">
-            <Image
-              src="/logo.png"
-              alt="Dexolaret"
-              width={130}
-              height={36}
-              className="h-8 w-auto"
-            />
+            <Logo />
             <p className="text-sm text-gray-400 max-w-xs leading-relaxed">
               Renewable-powered data centers and compute platforms for Africa's digital economy.
             </p>

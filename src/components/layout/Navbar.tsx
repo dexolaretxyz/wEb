@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation"
 import { useTheme } from "next-themes"
 import { Menu, X, Sun, Moon } from "lucide-react"
 import { NAV_LINKS } from "@/lib/constants"
+import Logo from "@/components/shared/Logo"
 
 export default function Navbar() {
   const pathname = usePathname()
@@ -34,14 +35,7 @@ export default function Navbar() {
 
         {/* Logo */}
         <Link href="/" className="flex items-center">
-          <Image
-            src="/logo.png"
-            alt="Dexolaret"
-            width={140}
-            height={40}
-            className="h-8 w-auto"
-            priority
-          />
+          <Logo />
         </Link>
 
         {/* Desktop Nav Links */}
