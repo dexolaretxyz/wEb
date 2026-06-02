@@ -4,14 +4,12 @@ import { useState, useEffect } from "react"
 import Link from "next/link"
 import Image from "next/image"
 import { usePathname } from "next/navigation"
-import { useTheme } from "next-themes"
-import { Menu, X, Sun, Moon } from "lucide-react"
+import { Menu, X } from "lucide-react"
 import { NAV_LINKS } from "@/lib/constants"
 import Logo from "@/components/shared/Logo"
 
 export default function Navbar() {
   const pathname = usePathname()
-  const { theme, setTheme } = useTheme()
   const [menuOpen, setMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [mounted, setMounted] = useState(false)
@@ -55,18 +53,8 @@ export default function Navbar() {
           ))}
         </div>
 
-        {/* Right side: theme toggle + CTA */}
+        {/* Right side: CTA */}
         <div className="hidden md:flex items-center gap-4">
-          {/* Dark/Light Toggle */}
-          {mounted && (
-            <button
-              onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-              aria-label="Toggle theme"
-              className="p-2 rounded-md text-gray-300 hover:text-green-400 transition-colors"
-            >
-              {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
-            </button>
-          )}
 
           {/* CTA Button */}
           <Link

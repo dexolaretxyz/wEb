@@ -35,7 +35,7 @@ export default function RootLayout({
       className={`${spaceGrotesk.variable} ${inter.variable}`}
     >
       <body className="font-inter antialiased bg-[#060d07] text-gray-100">
-        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
+        <ThemeProvider attribute="class" defaultTheme="dark" forcedTheme="dark" enableSystem={false}>
           <Navbar />
           <main>{children}</main>
           <Footer />
