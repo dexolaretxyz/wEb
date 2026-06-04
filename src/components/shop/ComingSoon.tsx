@@ -10,15 +10,36 @@ import { GlowCard } from "@/components/shared/GlowCard"
 export default function ComingSoon() {
   const [email, setEmail] = React.useState("")
   const [isSubmitted, setIsSubmitted] = React.useState(false)
+  const [isLoading, setIsLoading] = React.useState(false)
+  const [error, setError] = React.useState<string | null>(null)
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     if (!email) return
-    setIsSubmitted(true)
-    setTimeout(() => {
-      setEmail("")
-      setIsSubmitted(false)
-    }, 3000)
+    setIsLoading(true)
+    setError(null)
+    
+    try {
+      const res = await fetch('/api/waitlist', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email }),
+      })
+      
+      const data = await res.json()
+      
+      if (res.ok) {
+        setIsSubmitted(true)
+        setEmail("")
+        setTimeout(() => setIsSubmitted(false), 3000)
+      } else {
+        setError(data.error || "Failed to join waitlist.")
+      }
+    } catch {
+      setError("Network error. Please try again.")
+    } finally {
+      setIsLoading(false)
+    }
   }
 
   return (
@@ -49,13 +70,15 @@ export default function ComingSoon() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 className="bg-background/50 border-card-border focus-visible:ring-brand-glow"
-                disabled={isSubmitted}
+                disabled={isSubmitted || isLoading}
+                required
               />
-              <Button type="submit" disabled={isSubmitted} className="bg-brand-glow hover:bg-brand-glow/90 text-black">
-                {isSubmitted ? "Added!" : "Join Waitlist"}
-                {!isSubmitted && <ArrowRight className="ml-2 w-4 h-4" />}
+              <Button type="submit" disabled={isSubmitted || isLoading} className="bg-brand-glow hover:bg-brand-glow/90 text-black">
+                {isLoading ? "Joining..." : isSubmitted ? "Added!" : "Join Waitlist"}
+                {!isSubmitted && !isLoading && <ArrowRight className="ml-2 w-4 h-4" />}
               </Button>
             </form>
+            {error && <p className="text-red-400 text-sm mt-3">{error}</p>}
 
           </GlowCard>
         </AnimatedSection>
