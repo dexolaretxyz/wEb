@@ -2,7 +2,6 @@
 
 import { useState, useEffect } from "react"
 import Link from "next/link"
-import Image from "next/image"
 import { usePathname } from "next/navigation"
 import { Menu, X } from "lucide-react"
 import { NAV_LINKS } from "@/lib/constants"
@@ -33,7 +32,7 @@ export default function Navbar() {
 
         {/* Logo */}
         <Link href="/" className="flex items-center">
-          <Logo />
+          <Logo height={28} />
         </Link>
 
         {/* Desktop Nav Links */}

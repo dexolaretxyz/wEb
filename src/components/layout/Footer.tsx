@@ -1,5 +1,4 @@
 import Link from "next/link"
-import Image from "next/image"
 import { Mail, MapPin } from "lucide-react"
 import { NAV_LINKS, SITE_CONFIG } from "@/lib/constants"
 import SocialIcons from "@/components/shared/SocialIcons"
@@ -13,7 +12,7 @@ export default function Footer() {
 
           {/* Col 1 — Logo + tagline */}
           <div className="flex flex-col gap-4">
-            <Logo />
+            <Logo height={24} />
             <p className="text-sm text-gray-400 max-w-xs leading-relaxed">
               Renewable-powered data centers and compute platforms for Africa's digital economy.
             </p>
