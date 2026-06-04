@@ -1,88 +1,111 @@
-"use client"
+'use client'
 
-import * as React from "react"
-import { Lock, ArrowRight } from "lucide-react"
-import { AnimatedSection } from "@/components/shared/AnimatedSection"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { GlowCard } from "@/components/shared/GlowCard"
+import { useState } from 'react'
+import { ArrowRight, CheckCircle, AlertCircle, Loader2 } from 'lucide-react'
 
 export default function ComingSoon() {
-  const [email, setEmail] = React.useState("")
-  const [isSubmitted, setIsSubmitted] = React.useState(false)
-  const [isLoading, setIsLoading] = React.useState(false)
-  const [error, setError] = React.useState<string | null>(null)
+  const [email, setEmail]     = useState('')
+  const [loading, setLoading] = useState(false)
+  const [success, setSuccess] = useState(false)
+  const [error, setError]     = useState<string | null>(null)
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    if (!email) return
-    setIsLoading(true)
     setError(null)
-    
+
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setError('Please enter a valid email address.')
+      return
+    }
+
+    setLoading(true)
+
     try {
       const res = await fetch('/api/waitlist', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email }),
       })
-      
+
       const data = await res.json()
-      
+
       if (res.ok) {
-        setIsSubmitted(true)
-        setEmail("")
-        setTimeout(() => setIsSubmitted(false), 3000)
+        setSuccess(true)
+        setEmail('')
       } else {
-        setError(data.error || "Failed to join waitlist.")
+        setError(data.error || 'Something went wrong. Please try again.')
       }
     } catch {
-      setError("Network error. Please try again.")
+      setError('Network error. Please try again.')
     } finally {
-      setIsLoading(false)
+      setLoading(false)
     }
   }
 
   return (
-    <section className="py-24 px-4 md:px-8 bg-background relative overflow-hidden flex flex-col items-center justify-center min-h-[60vh]">
-      <div className="container mx-auto flex justify-center">
-        <AnimatedSection className="w-full max-w-2xl">
-          <GlowCard className="p-12 text-center flex flex-col items-center">
-            
-            {/* Lock Icon Visual */}
-            <div className="relative mb-8 group">
-              <div className="absolute inset-0 bg-brand-glow/20 blur-2xl rounded-full group-hover:bg-brand-glow/30 transition-colors duration-500" />
-              <div className="w-24 h-24 rounded-2xl bg-brand-dark border border-brand-glow/50 flex items-center justify-center relative z-10 shadow-[0_0_30px_rgba(34,197,94,0.15)]">
-                <Lock className="w-10 h-10 text-brand-glow" />
-              </div>
+    <div className="min-h-[80vh] flex items-center justify-center px-4">
+      <div className="max-w-lg w-full text-center">
+
+        {/* Badge */}
+        <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-amber-500/40 bg-amber-500/10 text-amber-400 text-xs font-semibold tracking-wider uppercase mb-8">
+          ⚡ Coming Soon
+        </span>
+
+        {/* Heading */}
+        <h1 className="font-grotesk text-4xl md:text-5xl font-bold text-white mb-4">
+          Hardware & Compute<br />Marketplace
+        </h1>
+
+        <p className="text-gray-400 text-lg leading-relaxed mb-10">
+          We're finalising partnerships to bring you enterprise servers,
+          compute hardware, and GPU nodes. Be the first to know when we launch.
+        </p>
+
+        {/* Form */}
+        {success ? (
+          <div className="flex flex-col items-center gap-4 py-8 px-6 rounded-xl border border-green-500/30 bg-green-500/5">
+            <CheckCircle size={40} className="text-green-400" />
+            <h3 className="text-lg font-semibold text-white">You're on the list!</h3>
+            <p className="text-gray-400 text-sm">
+              We'll notify you at <span className="text-green-400">{email || 'your email'}</span> when we launch.
+            </p>
+          </div>
+        ) : (
+          <form onSubmit={handleSubmit} className="flex flex-col gap-3">
+            <div className="flex gap-3">
+              <input
+                type="email"
+                value={email}
+                onChange={e => { setEmail(e.target.value); setError(null) }}
+                placeholder="Enter your email address"
+                className="flex-1 px-4 py-3 rounded-lg bg-[#0c1a0d] border border-[#1a3d1c] text-white placeholder-gray-600 text-sm focus:outline-none focus:border-green-500/60 focus:ring-1 focus:ring-green-500/20 transition-all"
+              />
+              <button
+                type="submit"
+                disabled={loading}
+                className="flex items-center gap-2 px-5 py-3 rounded-lg bg-green-500 text-black font-semibold text-sm hover:bg-green-400 disabled:opacity-60 disabled:cursor-not-allowed transition-all whitespace-nowrap"
+              >
+                {loading ? (
+                  <Loader2 size={16} className="animate-spin" />
+                ) : (
+                  <>Notify Me <ArrowRight size={16} /></>
+                )}
+              </button>
             </div>
 
-            <h2 className="font-grotesk text-3xl md:text-4xl font-bold text-foreground mb-4 tracking-tight">
-              We're building the storefront.
-            </h2>
-            <p className="text-muted-foreground text-lg mb-8 max-w-md mx-auto">
-              Exclusive Dexolaret merchandise and plug-and-play compute modules are launching soon. Join the waitlist for early access.
+            {error && (
+              <div className="flex items-center gap-2 text-red-400 text-sm">
+                <AlertCircle size={14} />
+                {error}
+              </div>
+            )}
+
+            <p className="text-xs text-gray-600">
+              No spam. Just a launch notification.
             </p>
-
-            <form onSubmit={handleSubmit} className="flex w-full max-w-sm items-center space-x-2">
-              <Input 
-                type="email" 
-                placeholder="Enter your email" 
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className="bg-background/50 border-card-border focus-visible:ring-brand-glow"
-                disabled={isSubmitted || isLoading}
-                required
-              />
-              <Button type="submit" disabled={isSubmitted || isLoading} className="bg-brand-glow hover:bg-brand-glow/90 text-black">
-                {isLoading ? "Joining..." : isSubmitted ? "Added!" : "Join Waitlist"}
-                {!isSubmitted && !isLoading && <ArrowRight className="ml-2 w-4 h-4" />}
-              </Button>
-            </form>
-            {error && <p className="text-red-400 text-sm mt-3">{error}</p>}
-
-          </GlowCard>
-        </AnimatedSection>
+          </form>
+        )}
       </div>
-    </section>
+    </div>
   )
 }
