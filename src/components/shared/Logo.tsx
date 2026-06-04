@@ -16,7 +16,7 @@ export default function Logo({ className = '', height = 32 }: LogoProps) {
       <defs>
         <style>{`
           .logo-green { fill: #39FF14; }
-          .logo-white { fill: #ffffff; }
+          .logo-white { fill: #060d07; }
         `}</style>
       </defs>
       <g>
