@@ -121,7 +121,7 @@ export default function ContactForm() {
             type="text"
             value={formData.name}
             onChange={handleChange}
-            placeholder="Samuel Aransiola"
+            placeholder="Enter your full name"
             required
             className="px-4 py-3 rounded-lg bg-[#0c1a0d] border border-[#1a3d1c] text-white placeholder-gray-600 text-sm focus:outline-none focus:border-green-500/60 focus:ring-1 focus:ring-green-500/20 transition-all"
           />
